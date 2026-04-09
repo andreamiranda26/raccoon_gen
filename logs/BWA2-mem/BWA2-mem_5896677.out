@@ -1,0 +1,176 @@
+Looking to launch executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw", simd = .avx512bw
+Launching executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw"
+-----------------------------
+Executing in AVX512 mode!!
+-----------------------------
+* SA compression enabled with xfactor: 8
+* Ref file: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Entering FMI_search
+* Index file found. Loading index from /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.bwt.2bit.64
+* Reference seq len for bi-index = 5051426431
+* sentinel-index: 3529609005
+* Count:
+0,	1
+1,	1467239399
+2,	2525713216
+3,	3584187033
+4,	5051426431
+
+* Reading other elements of the index from files /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Index prefix: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Read 0 ALT contigs
+* Done reading Index!!
+* Reading reference genome..
+* Binary seq file = /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.0123
+* Reference genome size: 5051426430 bp
+* Done reading reference genome !!
+
+------------------------------------------
+1. Memory pre-allocation for Chaining: 1393.3971 MB
+2. Memory pre-allocation for BSW: 2396.1702 MB
+3. Memory pre-allocation for BWT: 773.1418 MB
+------------------------------------------
+* Threads used (compute): 10
+* No. of pipeline threads: 2
+
+[0000] read_chunk: 100000000, work_chunk_size: 100000220, nseq: 810184
+	[0000][ M::kt_pipeline] read 810184 sequences (100000220 bp)...
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 0
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000206, nseq: 810884
+	[0000][ M::kt_pipeline] read 810884 sequences (100000206 bp)...
+	[0000][ M::mem_process_seqs] Processed 810184 reads in 62.908 CPU sec, 7.038 real sec
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 1
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 810884 reads in 65.197 CPU sec, 6.771 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 100000264, nseq: 811664
+	[0000][ M::kt_pipeline] read 811664 sequences (100000264 bp)...
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 2
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000145, nseq: 810610
+	[0000][ M::kt_pipeline] read 810610 sequences (100000145 bp)...
+	[0000][ M::mem_process_seqs] Processed 811664 reads in 66.893 CPU sec, 8.087 real sec
+[0000] Calling mem_process_seqs.., task: 3
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] read_chunk: 100000000, work_chunk_size: 100000152, nseq: 811478
+	[0000][ M::kt_pipeline] read 811478 sequences (100000152 bp)...
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 810610 reads in 66.912 CPU sec, 7.759 real sec
+[0000] Calling mem_process_seqs.., task: 4
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000014, nseq: 810836
+	[0000][ M::kt_pipeline] read 810836 sequences (100000014 bp)...
+	[0000][ M::mem_process_seqs] Processed 811478 reads in 69.899 CPU sec, 7.924 real sec
+[0000] Calling mem_process_seqs.., task: 5
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 810836 reads in 68.609 CPU sec, 7.129 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 100000223, nseq: 810414
+	[0000][ M::kt_pipeline] read 810414 sequences (100000223 bp)...
+[0000] Calling mem_process_seqs.., task: 6
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000134, nseq: 810548
+	[0000][ M::kt_pipeline] read 810548 sequences (100000134 bp)...
+	[0000][ M::mem_process_seqs] Processed 810414 reads in 67.242 CPU sec, 7.862 real sec
+[0000] Calling mem_process_seqs.., task: 7
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 810548 reads in 67.850 CPU sec, 7.081 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 100000183, nseq: 809542
+	[0000][ M::kt_pipeline] read 809542 sequences (100000183 bp)...
+[0000] Calling mem_process_seqs.., task: 8
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000178, nseq: 810630
+	[0000][ M::kt_pipeline] read 810630 sequences (100000178 bp)...
+	[0000][ M::mem_process_seqs] Processed 809542 reads in 66.888 CPU sec, 7.438 real sec
+[0000] Calling mem_process_seqs.., task: 9
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 810630 reads in 66.339 CPU sec, 7.053 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 100000198, nseq: 809860
+	[0000][ M::kt_pipeline] read 809860 sequences (100000198 bp)...
+[0000] Calling mem_process_seqs.., task: 10
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000053, nseq: 810298
+	[0000][ M::kt_pipeline] read 810298 sequences (100000053 bp)...
+	[0000][ M::mem_process_seqs] Processed 809860 reads in 63.479 CPU sec, 7.276 real sec
+[0000] Calling mem_process_seqs.., task: 11
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] read_chunk: 100000000, work_chunk_size: 100000199, nseq: 809478
+	[0000][ M::kt_pipeline] read 809478 sequences (100000199 bp)...
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 810298 reads in 64.801 CPU sec, 7.208 real sec
+[0000] Calling mem_process_seqs.., task: 12
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 82569634, nseq: 668514
+	[0000][ M::kt_pipeline] read 668514 sequences (82569634 bp)...
+	[0000][ M::mem_process_seqs] Processed 809478 reads in 66.118 CPU sec, 7.557 real sec
+[0000] Calling mem_process_seqs.., task: 13
+[0000] 1. Calling kt_for - worker_bwt
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 668514 reads in 55.184 CPU sec, 5.763 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] Computation ends..
+No. of OMP threads: 10
+Processor is running @2993.056618 MHz
+Runtime profile:
+
+	Time taken for main_mem function: 123.23 sec
+
+	IO times (sec) :
+	Reading IO time (reads) avg: 54.03, (54.03, 54.03)
+	Writing IO time (SAM) avg: 39.26, (39.26, 39.26)
+	Reading IO time (Reference Genome) avg: 4.91, (4.91, 4.91)
+	Index read time avg: 10.24, (10.24, 10.24)
+
+	Overall time (sec) (Excluding Index reading time):
+	PROCESS() (Total compute time + (read + SAM) IO time) : 107.65
+	MEM_PROCESS_SEQ() (Total compute time (Kernel + SAM)), avg: 101.94, (101.94, 101.94)
+
+	 SAM Processing time (sec):
+	--WORKER_SAM avg: 17.12, (17.12, 17.12)
+
+	Kernels' compute time (sec):
+	Total kernel (smem+sal+bsw) time avg: 84.81, (84.81, 84.81)
+		SMEM compute avg: 48.07, (48.77, 47.22)
+		SAL compute avg: 9.58, (10.12, 9.27)
+				MEM_SA avg: 5.11, (5.28, 4.92)
+
+		BSW time, avg: 21.54, (21.72, 21.27)
+
+Important parameter settings: 
+	BATCH_SIZE: 512
+	MAX_SEQ_LEN_REF: 256
+	MAX_SEQ_LEN_QER: 128
+	MAX_SEQ_LEN8: 128
+	SEEDS_PER_READ: 500
+	SIMD_WIDTH8 X: 64
+	SIMD_WIDTH16 X: 32
+	AVG_SEEDS_PER_READ: 64
+[bam_sort_core] merging from 0 files and 10 in-memory blocks...

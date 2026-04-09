@@ -1,0 +1,13 @@
+Running Freebayes on merged BAM files...
+Processing /scratch/Raccoon_andrea/gabe_trial/data/bwamem2/output_merge/Raccoon-Merged_1.bam
+Error in tempfile() using template /tmp/parXXXXX.par: Could not create temp file /tmp/parqIVZT.par: No space left on device at /scratch/Raccoon_andrea/gabe_trial/conda_envs/Freebayes/bin/parallel line 6564.
+Processing /scratch/Raccoon_andrea/gabe_trial/data/bwamem2/output_merge/Raccoon-Merged_2.bam
+Traceback (most recent call last):
+  File "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Freebayes/bin/fasta_generate_regions.py", line 57, in <module>
+    generate_regions(args.fai, args.region_size, chunks=args.chunks, chromosomes=args.chromosomes, bed_files=args.bed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Freebayes/bin/fasta_generate_regions.py", line 36, in generate_regions
+    print(f"{chrom_name}:{start}-{end}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Error in tempfile() using template /tmp/parXXXXX.par: Could not create temp file /tmp/parqGSYB.par: No space left on device at /scratch/Raccoon_andrea/gabe_trial/conda_envs/Freebayes/bin/parallel line 6564.

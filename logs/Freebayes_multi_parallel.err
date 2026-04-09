@@ -1,0 +1,10 @@
+parallel: Warning: No more file handles. 
+parallel: Warning: Try running 'parallel -j0 -N 100 --pipe parallel -j0'
+parallel: Warning: or increasing 'ulimit -n' (try: ulimit -n `ulimit -Hn`)
+parallel: Warning: or increasing 'nofile' in /etc/security/limits.conf
+parallel: Warning: or increasing /proc/sys/fs/file-max
+parallel: Warning: No more processes: Decreasing number of running jobs to 44.
+parallel: Warning: Try increasing 'ulimit -u' (try: ulimit -u `ulimit -Hu`)
+parallel: Warning: or increasing 'nproc' in /etc/security/limits.conf
+parallel: Warning: or increasing /proc/sys/kernel/pid_max
+parallel: Error: Cannot open `/scratch/Raccoon_andrea/gabe_trial/tmp/freebayes_parallel/parhdjyK.par': Too many open files in system

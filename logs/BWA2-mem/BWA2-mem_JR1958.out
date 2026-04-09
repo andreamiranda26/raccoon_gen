@@ -1,0 +1,134 @@
+Looking to launch executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw", simd = .avx512bw
+Launching executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw"
+-----------------------------
+Executing in AVX512 mode!!
+-----------------------------
+* SA compression enabled with xfactor: 8
+* Ref file: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Entering FMI_search
+* Index file found. Loading index from /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.bwt.2bit.64
+* Reference seq len for bi-index = 5051426431
+* sentinel-index: 3529609005
+* Count:
+0,	1
+1,	1467239399
+2,	2525713216
+3,	3584187033
+4,	5051426431
+
+* Reading other elements of the index from files /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Index prefix: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Read 0 ALT contigs
+* Done reading Index!!
+* Reading reference genome..
+* Binary seq file = /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.0123
+* Reference genome size: 5051426430 bp
+* Done reading reference genome !!
+
+------------------------------------------
+1. Memory pre-allocation for Chaining: 1393.3971 MB
+2. Memory pre-allocation for BSW: 2396.1702 MB
+3. Memory pre-allocation for BWT: 773.1418 MB
+------------------------------------------
+* Threads used (compute): 10
+* No. of pipeline threads: 2
+
+[0000] read_chunk: 100000000, work_chunk_size: 100000213, nseq: 805536
+	[0000][ M::kt_pipeline] read 805536 sequences (100000213 bp)...
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 0
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000151, nseq: 805854
+	[0000][ M::kt_pipeline] read 805854 sequences (100000151 bp)...
+	[0000][ M::mem_process_seqs] Processed 805536 reads in 70.492 CPU sec, 8.492 real sec
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 1
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000042, nseq: 806248
+	[0000][ M::kt_pipeline] read 806248 sequences (100000042 bp)...
+	[0000][ M::mem_process_seqs] Processed 805854 reads in 67.293 CPU sec, 7.194 real sec
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 2
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000002, nseq: 805542
+	[0000][ M::kt_pipeline] read 805542 sequences (100000002 bp)...
+	[0000][ M::mem_process_seqs] Processed 806248 reads in 66.778 CPU sec, 7.774 real sec
+[0000] Calling mem_process_seqs.., task: 3
+[0000] 1. Calling kt_for - worker_bwt
+[0000] read_chunk: 100000000, work_chunk_size: 100000022, nseq: 805126
+	[0000][ M::kt_pipeline] read 805126 sequences (100000022 bp)...
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 805542 reads in 64.801 CPU sec, 6.896 real sec
+[0000] Calling mem_process_seqs.., task: 4
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000058, nseq: 805574
+	[0000][ M::kt_pipeline] read 805574 sequences (100000058 bp)...
+	[0000][ M::mem_process_seqs] Processed 805126 reads in 65.269 CPU sec, 7.550 real sec
+[0000] Calling mem_process_seqs.., task: 5
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000217, nseq: 805248
+	[0000][ M::kt_pipeline] read 805248 sequences (100000217 bp)...
+	[0000][ M::mem_process_seqs] Processed 805574 reads in 62.692 CPU sec, 6.454 real sec
+[0000] Calling mem_process_seqs.., task: 6
+[0000] 1. Calling kt_for - worker_bwt
+[0000] read_chunk: 100000000, work_chunk_size: 6152336, nseq: 49574
+	[0000][ M::kt_pipeline] read 49574 sequences (6152336 bp)...
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 805248 reads in 62.107 CPU sec, 6.432 real sec
+[0000] Calling mem_process_seqs.., task: 7
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 49574 reads in 4.328 CPU sec, 0.477 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] Computation ends..
+No. of OMP threads: 10
+Processor is running @2999.913844 MHz
+Runtime profile:
+
+	Time taken for main_mem function: 68.49 sec
+
+	IO times (sec) :
+	Reading IO time (reads) avg: 22.14, (22.14, 22.14)
+	Writing IO time (SAM) avg: 21.72, (21.72, 21.72)
+	Reading IO time (Reference Genome) avg: 4.58, (4.58, 4.58)
+	Index read time avg: 9.73, (9.73, 9.73)
+
+	Overall time (sec) (Excluding Index reading time):
+	PROCESS() (Total compute time + (read + SAM) IO time) : 53.68
+	MEM_PROCESS_SEQ() (Total compute time (Kernel + SAM)), avg: 51.15, (51.15, 51.15)
+
+	 SAM Processing time (sec):
+	--WORKER_SAM avg: 8.87, (8.87, 8.87)
+
+	Kernels' compute time (sec):
+	Total kernel (smem+sal+bsw) time avg: 42.28, (42.28, 42.28)
+		SMEM compute avg: 23.34, (23.50, 23.24)
+		SAL compute avg: 5.02, (5.14, 4.93)
+				MEM_SA avg: 2.51, (2.57, 2.44)
+
+		BSW time, avg: 11.44, (11.58, 11.26)
+
+Important parameter settings: 
+	BATCH_SIZE: 512
+	MAX_SEQ_LEN_REF: 256
+	MAX_SEQ_LEN_QER: 128
+	MAX_SEQ_LEN8: 128
+	SEEDS_PER_READ: 500
+	SIMD_WIDTH8 X: 64
+	SIMD_WIDTH16 X: 32
+	AVG_SEEDS_PER_READ: 64
+[bam_sort_core] merging from 0 files and 10 in-memory blocks...

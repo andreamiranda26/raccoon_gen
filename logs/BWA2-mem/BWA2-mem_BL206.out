@@ -1,0 +1,97 @@
+Looking to launch executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw", simd = .avx512bw
+Launching executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw"
+-----------------------------
+Executing in AVX512 mode!!
+-----------------------------
+* SA compression enabled with xfactor: 8
+* Ref file: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Entering FMI_search
+* Index file found. Loading index from /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.bwt.2bit.64
+* Reference seq len for bi-index = 5051426431
+* sentinel-index: 3529609005
+* Count:
+0,	1
+1,	1467239399
+2,	2525713216
+3,	3584187033
+4,	5051426431
+
+* Reading other elements of the index from files /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Index prefix: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Read 0 ALT contigs
+* Done reading Index!!
+* Reading reference genome..
+* Binary seq file = /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.0123
+* Reference genome size: 5051426430 bp
+* Done reading reference genome !!
+
+------------------------------------------
+1. Memory pre-allocation for Chaining: 1393.3971 MB
+2. Memory pre-allocation for BSW: 2396.1702 MB
+3. Memory pre-allocation for BWT: 773.1418 MB
+------------------------------------------
+* Threads used (compute): 10
+* No. of pipeline threads: 2
+
+[0000] read_chunk: 100000000, work_chunk_size: 100000133, nseq: 775466
+	[0000][ M::kt_pipeline] read 775466 sequences (100000133 bp)...
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 0
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] read_chunk: 100000000, work_chunk_size: 100000230, nseq: 775182
+	[0000][ M::kt_pipeline] read 775182 sequences (100000230 bp)...
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 775466 reads in 71.330 CPU sec, 8.759 real sec
+[0000] Calling mem_process_seqs.., task: 1
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 775182 reads in 66.872 CPU sec, 6.893 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 94204017, nseq: 729223
+	[0000][ M::kt_pipeline] read 729223 sequences (94204017 bp)...
+[0000] Calling mem_process_seqs.., task: 2
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 729223 reads in 64.022 CPU sec, 6.483 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] Computation ends..
+No. of OMP threads: 10
+Processor is running @2995.857458 MHz
+Runtime profile:
+
+	Time taken for main_mem function: 45.40 sec
+
+	IO times (sec) :
+	Reading IO time (reads) avg: 9.65, (9.65, 9.65)
+	Writing IO time (SAM) avg: 7.76, (7.76, 7.76)
+	Reading IO time (Reference Genome) avg: 8.36, (8.36, 8.36)
+	Index read time avg: 10.02, (10.02, 10.02)
+
+	Overall time (sec) (Excluding Index reading time):
+	PROCESS() (Total compute time + (read + SAM) IO time) : 25.94
+	MEM_PROCESS_SEQ() (Total compute time (Kernel + SAM)), avg: 22.11, (22.11, 22.11)
+
+	 SAM Processing time (sec):
+	--WORKER_SAM avg: 3.73, (3.73, 3.73)
+
+	Kernels' compute time (sec):
+	Total kernel (smem+sal+bsw) time avg: 18.38, (18.38, 18.38)
+		SMEM compute avg: 10.51, (10.57, 10.46)
+		SAL compute avg: 3.16, (3.22, 3.08)
+				MEM_SA avg: 2.03, (2.08, 1.96)
+
+		BSW time, avg: 4.23, (4.26, 4.19)
+
+Important parameter settings: 
+	BATCH_SIZE: 512
+	MAX_SEQ_LEN_REF: 256
+	MAX_SEQ_LEN_QER: 128
+	MAX_SEQ_LEN8: 128
+	SEEDS_PER_READ: 500
+	SIMD_WIDTH8 X: 64
+	SIMD_WIDTH16 X: 32
+	AVG_SEEDS_PER_READ: 64
+[bam_sort_core] merging from 0 files and 10 in-memory blocks...

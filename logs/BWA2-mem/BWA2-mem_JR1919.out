@@ -1,0 +1,105 @@
+Looking to launch executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw", simd = .avx512bw
+Launching executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx512bw"
+-----------------------------
+Executing in AVX512 mode!!
+-----------------------------
+* SA compression enabled with xfactor: 8
+* Ref file: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Entering FMI_search
+* Index file found. Loading index from /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.bwt.2bit.64
+* Reference seq len for bi-index = 5051426431
+* sentinel-index: 3529609005
+* Count:
+0,	1
+1,	1467239399
+2,	2525713216
+3,	3584187033
+4,	5051426431
+
+* Reading other elements of the index from files /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Index prefix: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Read 0 ALT contigs
+* Done reading Index!!
+* Reading reference genome..
+* Binary seq file = /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.0123
+* Reference genome size: 5051426430 bp
+* Done reading reference genome !!
+
+------------------------------------------
+1. Memory pre-allocation for Chaining: 1393.3971 MB
+2. Memory pre-allocation for BSW: 2396.1702 MB
+3. Memory pre-allocation for BWT: 773.1418 MB
+------------------------------------------
+* Threads used (compute): 10
+* No. of pipeline threads: 2
+
+[0000] read_chunk: 100000000, work_chunk_size: 100000106, nseq: 839902
+	[0000][ M::kt_pipeline] read 839902 sequences (100000106 bp)...
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 0
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000216, nseq: 840268
+	[0000][ M::kt_pipeline] read 840268 sequences (100000216 bp)...
+	[0000][ M::mem_process_seqs] Processed 839902 reads in 79.761 CPU sec, 10.476 real sec
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 1
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] read_chunk: 100000000, work_chunk_size: 100000060, nseq: 839472
+	[0000][ M::kt_pipeline] read 839472 sequences (100000060 bp)...
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 840268 reads in 74.434 CPU sec, 8.135 real sec
+[0000] Calling mem_process_seqs.., task: 2
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 87437968, nseq: 734465
+	[0000][ M::kt_pipeline] read 734465 sequences (87437968 bp)...
+	[0000][ M::mem_process_seqs] Processed 839472 reads in 72.022 CPU sec, 7.699 real sec
+[0000] Calling mem_process_seqs.., task: 3
+[0000] 1. Calling kt_for - worker_bwt
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 734465 reads in 65.736 CPU sec, 7.064 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] Computation ends..
+No. of OMP threads: 10
+Processor is running @2995.221464 MHz
+Runtime profile:
+
+	Time taken for main_mem function: 48.34 sec
+
+	IO times (sec) :
+	Reading IO time (reads) avg: 14.67, (14.67, 14.67)
+	Writing IO time (SAM) avg: 10.98, (10.98, 10.98)
+	Reading IO time (Reference Genome) avg: 3.06, (3.06, 3.06)
+	Index read time avg: 8.35, (8.35, 8.35)
+
+	Overall time (sec) (Excluding Index reading time):
+	PROCESS() (Total compute time + (read + SAM) IO time) : 35.86
+	MEM_PROCESS_SEQ() (Total compute time (Kernel + SAM)), avg: 33.35, (33.35, 33.35)
+
+	 SAM Processing time (sec):
+	--WORKER_SAM avg: 6.09, (6.09, 6.09)
+
+	Kernels' compute time (sec):
+	Total kernel (smem+sal+bsw) time avg: 27.26, (27.26, 27.26)
+		SMEM compute avg: 13.55, (13.78, 13.31)
+		SAL compute avg: 4.62, (4.89, 4.31)
+				MEM_SA avg: 3.16, (3.51, 2.77)
+
+		BSW time, avg: 8.00, (8.07, 7.91)
+
+Important parameter settings: 
+	BATCH_SIZE: 512
+	MAX_SEQ_LEN_REF: 256
+	MAX_SEQ_LEN_QER: 128
+	MAX_SEQ_LEN8: 128
+	SEEDS_PER_READ: 500
+	SIMD_WIDTH8 X: 64
+	SIMD_WIDTH16 X: 32
+	AVG_SEEDS_PER_READ: 64
+[bam_sort_core] merging from 0 files and 10 in-memory blocks...

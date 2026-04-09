@@ -1,0 +1,97 @@
+Looking to launch executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx2", simd = .avx2
+Launching executable "/scratch/Raccoon_andrea/gabe_trial/conda_envs/Bwa/bin/bwa-mem2.avx2"
+-----------------------------
+Executing in AVX2 mode!!
+-----------------------------
+* SA compression enabled with xfactor: 8
+* Ref file: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Entering FMI_search
+* Index file found. Loading index from /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.bwt.2bit.64
+* Reference seq len for bi-index = 5051426431
+* sentinel-index: 3529609005
+* Count:
+0,	1
+1,	1467239399
+2,	2525713216
+3,	3584187033
+4,	5051426431
+
+* Reading other elements of the index from files /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Index prefix: /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna
+* Read 0 ALT contigs
+* Done reading Index!!
+* Reading reference genome..
+* Binary seq file = /scratch/Raccoon_andrea/Raccoon_analysis/data/reference/GCA_028646535.1_pl-1k_genomic.fna.0123
+* Reference genome size: 5051426430 bp
+* Done reading reference genome !!
+
+------------------------------------------
+1. Memory pre-allocation for Chaining: 1393.3971 MB
+2. Memory pre-allocation for BSW: 2396.1702 MB
+3. Memory pre-allocation for BWT: 773.1418 MB
+------------------------------------------
+* Threads used (compute): 10
+* No. of pipeline threads: 2
+
+[0000] read_chunk: 100000000, work_chunk_size: 100000166, nseq: 798474
+	[0000][ M::kt_pipeline] read 798474 sequences (100000166 bp)...
+[0000] Reallocating initial memory allocations!!
+[0000] Calling mem_process_seqs.., task: 0
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+[0000] read_chunk: 100000000, work_chunk_size: 100000150, nseq: 797914
+	[0000][ M::kt_pipeline] read 797914 sequences (100000150 bp)...
+	[0000][ M::mem_process_seqs] Processed 798474 reads in 83.881 CPU sec, 9.652 real sec
+[0000] Calling mem_process_seqs.., task: 1
+[0000] 1. Calling kt_for - worker_bwt
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 797914 reads in 83.652 CPU sec, 8.601 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 99496777, nseq: 794180
+	[0000][ M::kt_pipeline] read 794180 sequences (99496777 bp)...
+[0000] Calling mem_process_seqs.., task: 2
+[0000] 1. Calling kt_for - worker_bwt
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] 2. Calling kt_for - worker_aln
+[0000] 3. Calling kt_for - worker_sam
+	[0000][ M::mem_process_seqs] Processed 794180 reads in 80.750 CPU sec, 8.196 real sec
+[0000] read_chunk: 100000000, work_chunk_size: 0, nseq: 0
+[0000] Computation ends..
+No. of OMP threads: 10
+Processor is running @2600.274803 MHz
+Runtime profile:
+
+	Time taken for main_mem function: 37.63 sec
+
+	IO times (sec) :
+	Reading IO time (reads) avg: 12.78, (12.78, 12.78)
+	Writing IO time (SAM) avg: 11.75, (11.75, 11.75)
+	Reading IO time (Reference Genome) avg: 2.11, (2.11, 2.11)
+	Index read time avg: 4.81, (4.81, 4.81)
+
+	Overall time (sec) (Excluding Index reading time):
+	PROCESS() (Total compute time + (read + SAM) IO time) : 30.09
+	MEM_PROCESS_SEQ() (Total compute time (Kernel + SAM)), avg: 26.88, (26.88, 26.88)
+
+	 SAM Processing time (sec):
+	--WORKER_SAM avg: 4.22, (4.22, 4.22)
+
+	Kernels' compute time (sec):
+	Total kernel (smem+sal+bsw) time avg: 22.23, (22.23, 22.23)
+		SMEM compute avg: 12.22, (12.31, 12.12)
+		SAL compute avg: 2.45, (2.50, 2.41)
+				MEM_SA avg: 1.18, (1.23, 1.14)
+
+		BSW time, avg: 6.69, (6.75, 6.62)
+
+Important parameter settings: 
+	BATCH_SIZE: 512
+	MAX_SEQ_LEN_REF: 256
+	MAX_SEQ_LEN_QER: 128
+	MAX_SEQ_LEN8: 128
+	SEEDS_PER_READ: 500
+	SIMD_WIDTH8 X: 32
+	SIMD_WIDTH16 X: 16
+	AVG_SEEDS_PER_READ: 64
+[bam_sort_core] merging from 0 files and 10 in-memory blocks...
