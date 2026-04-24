@@ -159,7 +159,50 @@ if (nrow(river_lines) > 0) {
 }
 
 # ---- main Alabama map ----
-p_main <- ggplot() +
+# ---- Panel A: genetic sampling only ----
+p_A <- ggplot() +
+  geom_sf(data = al, fill = "gray95", color = "#8B8878", linewidth = 0.2) +
+  geom_sf(
+    data = al2 |> filter(!is.na(sample_n) & sample_n > 0),
+    fill = "#F2C879",
+    color = "#8B8878",
+    linewidth = 0.25
+  ) +
+  geom_sf_text(
+    data = label_pts,
+    aes(label = sample_n),
+    size = 2.8,
+    color = "black",
+    fontface = "bold"
+  ) +
+  annotation_scale(
+    location = "bl",
+    width_hint = 0.25,
+    line_width = 0.6,
+    text_cex = 0.8
+  ) +
+  annotation_north_arrow(
+    location = "br",
+    which_north = "true",
+    pad_x = unit(0.2, "in"),
+    pad_y = unit(0.2, "in"),
+    style = north_arrow_fancy_orienteering
+  ) +
+  coord_sf() +
+  labs(tag = "A") +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background  = element_rect(fill = "white", color = NA),
+    panel.grid       = element_blank(),
+    axis.text        = element_blank(),
+    axis.title       = element_blank(),
+    axis.ticks       = element_blank(),
+    plot.tag         = element_text(size = 18, face = "bold")
+  )
+
+# ---- Panel B: rabies cases + ORV + river system ----
+p_B <- ggplot() +
   geom_sf(data = al, fill = "gray95", color = "#8B8878", linewidth = 0.2) +
   geom_sf(
     data = al2 |> filter(!is.na(total_cases)),
@@ -178,13 +221,6 @@ p_main <- ggplot() +
     fill = NA,
     color = "black",
     linewidth = 0.9
-  ) +
-  geom_sf_text(
-    data = label_pts,
-    aes(label = sample_n),
-    size = 2.8,
-    color = "black",
-    fontface = "bold"
   ) +
   scale_fill_gradient(
     low  = "#FF8C00",
@@ -206,6 +242,7 @@ p_main <- ggplot() +
     style = north_arrow_fancy_orienteering
   ) +
   coord_sf() +
+  labs(tag = "B") +
   theme_minimal(base_size = 12) +
   theme(
     panel.background = element_rect(fill = "white", color = NA),
@@ -215,39 +252,24 @@ p_main <- ggplot() +
     axis.title       = element_blank(),
     axis.ticks       = element_blank(),
     legend.title     = element_text(size = 10),
-    legend.text      = element_text(size = 9)
+    legend.text      = element_text(size = 9),
+    plot.tag         = element_text(size = 18, face = "bold")
   )
 
-# ---- USA inset map ----
-message("Loading USA states for inset...")
-usa <- tigris::states(cb = TRUE, year = 2020, class = "sf") |>
-  st_transform(4326)
+# ---- combine panels ----
+p_final <- p_A + p_B + 
+  plot_layout(ncol = 2, widths = c(1, 1.15))
 
-alabama_state <- usa |>
-  filter(STUSPS == "AL")
+# ---- save ----
+OUT_PNG <- file.path(OUT_DIR, "map_panelA_samples_panelB_rabies_orv_river.png")
 
-p_inset <- ggplot() +
-  geom_sf(data = usa, fill = "gray90", color = "white", linewidth = 0.15) +
-  geom_sf(data = alabama_state, fill = "#CC5500", color = "black", linewidth = 0.3) +
-  coord_sf(xlim = c(-125, -66), ylim = c(24, 50), expand = FALSE) +
-  theme_void() +
-  theme(
-    panel.background = element_rect(fill = "white", color = "black", linewidth = 0.3),
-    plot.background  = element_rect(fill = "white", color = NA)
-  )
-
-# ---- combine with inset ----
-p_final <- p_main +
-  inset_element(
-    p_inset,
-    left = 0.78,
-    right = 1.00,
-    bottom = 0.62,
-    top = 0.92,
-    align_to = "full"
-  )
-
-ggsave(OUT_PNG, p_final, width = 8.5, height = 6.5, dpi = 300)
+ggsave(
+  OUT_PNG,
+  p_final,
+  width = 11,
+  height = 6.5,
+  dpi = 300
+)
 
 message("Saved: ", OUT_PNG)
 message("DONE.")
