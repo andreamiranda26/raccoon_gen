@@ -114,100 +114,97 @@ mantel_log
 ```
 
 
-## Plot IBD: between-county comparisons in main panel,
-## with within-county genetic-distance density on the right
-```{r plotIBD, message=FALSE, warning=FALSE}
-# pairwise values from matrices
+## Plot IBD and Mantel correlogram as separate panels
+```{r plotIBD_separate_panels, message=FALSE, warning=FALSE}
+
+# -----------------------------
+# Pairwise values
+# -----------------------------
 upper_idx <- upper.tri(gen_dist_mat)
 
 geo_vals <- geo_dist_mat[upper_idx]
 gen_vals <- gen_dist_mat[upper_idx]
 
-# identify within-county pairs directly from county labels
 county_mat <- outer(as.character(labs2$county), as.character(labs2$county), FUN = "==")
 within_vals <- county_mat[upper_idx]
 
-# split into within-county vs between-county
 geo_between <- geo_vals[!within_vals]
 gen_between <- gen_vals[!within_vals]
 
-geo_within <- geo_vals[within_vals]
-gen_within <- gen_vals[within_vals]
-
-# check that within-county geographic distances are zero (or essentially zero)
-summary(geo_within)
-
-# dynamic x-axis so points are not cut off
-xmax <- max(geo_between, na.rm = TRUE)
-xpad <- xmax * 0.03
-
-
-layout(matrix(c(1, 2), nrow = 1), widths = c(4.8, 1.2))
-
-# --- Main scatter: BETWEEN-county comparisons only ---
-par(mar = c(5, 5, 2, 1))
-
-plot(
-  geo_between, gen_between,
-  pch = 21,
-  col = "darkorchid4",
-  bg = alpha("darkorchid3", 0.45),
-  cex = 1.0,
-  xlab = "Geographic distance (km)",
-  ylab = "Genetic distance",
-  main = ""
-)
-
-# regression line on between-county comparisons
+# regression
 ibd_lm <- lm(gen_between ~ geo_between)
-abline(ibd_lm, col = "black", lwd = 2)
 
-# fix x-axis range so no points are clipped
-usr <- par("usr")
-rect(usr[1], usr[3], xmax + xpad, usr[4], col = NA, border = NA)
-plot.new()
+# -----------------------------
+# Mantel correlogram
+# -----------------------------
+correlog <- mantel.correlog(
+  D.eco = gen_dist_mat,
+  D.geo = geo_dist_mat,
+  n.class = 10,
+  nperm = 1000
+)
+
+as.data.frame(correlog$mantel.res)
+
+keep <- !is.na(correlog$mantel.res[, "Mantel.cor"])
+mantel_res_plot <- correlog$mantel.res[keep, ]
+
+class_midpoints <- mantel_res_plot[, "class.index"]
+mantel_r <- mantel_res_plot[, "Mantel.cor"]
+class_labels <- round(class_midpoints)
+
+# -----------------------------
+# Two-panel layout
+# -----------------------------
+par(mfrow = c(2, 1))
+
+# ---- Panel A: IBD scatter ----
+par(mar = c(5, 5, 2, 2))
 
 plot(
   geo_between, gen_between,
   pch = 21,
-  col = "darkorchid4",
-  bg = alpha("darkorchid3", 0.45),
-  cex = 1.0,
+  col = alpha("darkorchid4", 0.45),
+  bg = alpha("darkorchid3", 0.25),
+  cex = 0.75,
   xlab = "Geographic distance (km)",
   ylab = "Genetic distance",
-  xlim = c(0, xmax + xpad),
-  ylim = range(c(gen_between, gen_within), na.rm = TRUE),
+  xlim = c(0, max(geo_between, na.rm = TRUE) * 1.03),
+  ylim = c(0.10, max(gen_between, na.rm = TRUE) + 0.005),
   main = ""
 )
+
 abline(ibd_lm, col = "black", lwd = 2)
 
-# --- Right panel: within-county genetic-distance density ---
-par(mar = c(5, 0.5, 2, 3))
 
-dens <- density(gen_within, na.rm = TRUE)
+mtext("A", side = 3, adj = -0.08, line = 0.5, font = 2, cex = 1.5)
+
+# ---- Panel B: Mantel correlogram ----
+par(mar = c(5, 5, 2, 2))
 
 plot(
-  dens$y, dens$x,
-  type = "l",
-  lwd = 2,
-  col = "darkorchid4",
-  xlab = "",
-  ylab = "",
-  yaxt = "n",
+  class_midpoints, mantel_r,
+  type = "o",
+  pch = 21,
+  bg = "darkorchid3",
+  col = "black",
+  cex = 1.1,
+  lwd = 1,
   xaxt = "n",
-  ylim = range(c(gen_between, gen_within), na.rm = TRUE),
+  xlab = "Geographic distance class (km)",
+  ylab = "Mantel correlation (r)",
+  xlim = range(class_midpoints) + c(-10, 10),   # adds space left/right
+  ylim = range(mantel_r) + c(-0.01, 0.01), 
   main = ""
 )
 
-polygon(
-  c(0, dens$y, 0),
-  c(min(dens$x), dens$x, max(dens$x)),
-  col = alpha("darkorchid3", 0.35),
-  border = NA
-)
-lines(dens$y, dens$x, lwd = 2, col = "darkorchid4")
+axis(1, at = class_midpoints, labels = class_labels)
+abline(h = 0, col = "gray75", lty = 2)
 
-mtext("Within-county\ngenetic distance", side = 4, line = 1.2, cex = 0.9)
+mtext("B", side = 3, adj = -0.08, line = 0.5, font = 2, cex = 1.5)
+
+par(mfrow = c(1, 1))
+
 
 ```
 
@@ -229,51 +226,5 @@ saveRDS(gen_dist_mat, file = "/scratch/Raccoon_andrea/gabe_trial/scripts/Populat
 saveRDS(geo_dist_mat, file = "/scratch/Raccoon_andrea/gabe_trial/scripts/PopulationGenetics/geo_dist_matrix.rds")
 ```
 
-## Mantel correlogram test
-```{r mantelcorr, message=FALSE, warning=FALSE}
-## Mantel correlogram
-library(vegan)
 
-# choose distance class width (25–50 km works well for county data)
-correlog <- mantel.correlog(
-  D.eco = gen_dist_mat,
-  D.geo = geo_dist_mat,
-  n.class = 10,
-  nperm = 1000
-)
 
-correlog
-```
-
-## Plot Mantel correlogram test
-```{r Plotmantelcorr, message=FALSE, warning=FALSE}
-
-# Keep only bins with non-missing Mantel correlations
-keep <- !is.na(correlog$mantel.res[, "Mantel.cor"])
-
-mantel_res_plot <- correlog$mantel.res[keep, ]
-
-# Midpoints for the bins that actually returned values
-class_midpoints <- mantel_res_plot[, "class.index"]
-mantel_r <- mantel_res_plot[, "Mantel.cor"]
-
-# Labels for the bins that actually have results
-class_labels <- c("25", "75", "125", "175", "225")
-
-plot(
-  class_midpoints, mantel_r,
-  type = "b",
-  pch = 21,
-  bg = "darkorchid3",
-  col = "black",
-  xaxt = "n",
-  xlab = "Geographic distance class (km)",
-  ylab = "Mantel correlation (r)",
-  xlim = c(0, 225)
-)
-
-axis(1, at = class_midpoints, labels = class_labels)
-
-abline(h = 0, col = "#D3D3D3", lty = 2)
-
-```
