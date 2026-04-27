@@ -198,15 +198,27 @@ grid$lwr <- exp(grid$fit_link - 1.96 * grid$se_link)
 grid$upr <- exp(grid$fit_link + 1.96 * grid$se_link)
 
 p_scatter_nb <- ggplot(dat, aes(x = suitability_raw, y = total_cases)) +
-  geom_point(size = 3, alpha = 0.85, color = "#9A649A") +
+
+  # ribbon FIRST (background)
   geom_ribbon(data = grid, aes(x = suitability_raw, ymin = lwr, ymax = upr),
               inherit.aes = FALSE, alpha = 0.25, fill = "#D9D9D9") +
- geom_line(data = grid, aes(x = suitability_raw, y = fit),
-          inherit.aes = FALSE, linewidth = 1.1, color = "black") +
+
+  # line SECOND
+  geom_line(data = grid, aes(x = suitability_raw, y = fit),
+            inherit.aes = FALSE, linewidth = 1.1, color = "black") +
+
+  # points LAST (on top)
+  geom_point(aes(color = suitability_raw), size = 3, alpha = 0.85) +
+
+  scale_color_gradient(   
+    low = "#FE8A03",
+    high = "#4058C8"
+  ) +
+
   theme_classic() +
   labs(
     x = "Movement suitability index (county)",
-    y = "Total rabies cases (2009–2025)"
+    y = "RRV positive cases (2009–2025, ADPH)"
   )
 
 ggsave(FIG_SCAT_NB_PNG, p_scatter_nb, width = 7.5, height = 5.2, dpi = 300)
