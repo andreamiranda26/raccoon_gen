@@ -286,11 +286,13 @@ if (USE_LOG_Y) {
 }
 
 p_dist <- ggplot(dat, aes(x = dist_to_orv_any_km, y = .data[[yvar]], shape = factor(orv_any))) +
-  geom_point(size = 3, alpha = 0.85) +
+  
   geom_ribbon(data = pred_dist, aes(x = dist_to_orv_any_km, ymin = lwr, ymax = upr),
               inherit.aes = FALSE, alpha = 0.20) +
   geom_line(data = pred_dist, aes(x = dist_to_orv_any_km, y = fit),
             inherit.aes = FALSE, linewidth = 1) +
+  
+  geom_point(size = 3, alpha = 0.85) +
   theme_classic() +
   labs(
     x = "Distance to nearest ORV county centroid (km)",
@@ -350,7 +352,7 @@ p_suit_orv <- ggplot(dat, aes(x = suitability, y = .data[[yvar]], color = factor
   
   labs(
     x = "Movement suitability index",
-    y = ylab,
+    y = "RRV positive cases (2009-2025, ADPH)",
     title = "Rabies burden vs. movement suitability",
     subtitle = paste0(plot_model_name, " fit (holding distance-to-ORV at median)")
   )
